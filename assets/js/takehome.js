@@ -36,6 +36,8 @@
     if (!root) return noop;
     const track = root.querySelector('[data-take-track]');
     const bar = root.querySelector('[data-take-bar]');
+    const cone = root.querySelector('[data-take-cone]');   // the little cone riding the drag line
+    let coneX = 0, coneTilt = 0;
     const cards = [...track.children];
     let step = 300, paused = false, visible = false, last = performance.now(), wait = 3600;
 
@@ -166,6 +168,14 @@
       tick(now) {
         const m = max();
         if (bar) bar.style.transform = `scaleX(${m > 0 ? Math.max(0.08, track.scrollLeft / m) : 1})`;
+        if (cone) {
+          // sit at the end of the filled line, and lean the way the pints are moving
+          const p = m > 0 ? Math.max(0.08, Math.min(1, track.scrollLeft / m)) : 1;
+          const v = track.scrollLeft - coneX; coneX = track.scrollLeft;
+          coneTilt += (Math.max(-22, Math.min(22, v * 0.9)) - coneTilt) * 0.18;
+          cone.style.setProperty('--p', p.toFixed(4));
+          cone.style.setProperty('--tilt', coneTilt.toFixed(2) + 'deg');
+        }
         if (!reduce && visible && !paused && !down && now - last > wait) go(1);
       },
     };
