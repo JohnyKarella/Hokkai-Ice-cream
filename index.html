@@ -773,16 +773,6 @@
           <p class="shop__lead">Churned in the morning, sealed cold and ready for your freezer. Swipe through the
             counter.</p>
         </div>
-        <div class="shop__ctrl">
-          <button class="shop__arrow" type="button" data-take-prev aria-label="Previous pint"><svg viewBox="0 0 24 24"
-              aria-hidden="true">
-              <path d="M15 5l-7 7 7 7" />
-            </svg></button>
-          <button class="shop__arrow" type="button" data-take-next aria-label="Next pint"><svg viewBox="0 0 24 24"
-              aria-hidden="true">
-              <path d="M9 5l7 7-7 7" />
-            </svg></button>
-        </div>
       </div>
       <div class="shop__rail">
         <ul class="shop__track" data-take-track>
@@ -990,7 +980,28 @@
           </li>
         </ul>
       </div>
-      <div class="shop__bar wrap" aria-hidden="true"><i data-take-bar></i></div>
+      <!-- the drag line: the little cone rides along it as the pints slide -->
+      <div class="shop__bar wrap" aria-hidden="true"><i data-take-bar></i>
+        <span class="shop__cone" data-take-cone><svg viewBox="0 0 40 56">
+            <path class="shop__cone-wafer" d="M9 24 L20 54 L31 24 Z" />
+            <path class="shop__cone-grid" d="M12.5 28 L26 40 M17 26 L28.5 33 M14 33 L24 46 M27.5 28 L14 40 M23 26 L11.5 33 M26 33 L16 46" />
+            <circle class="shop__cone-scoop" cx="20" cy="15" r="12" />
+            <path class="shop__cone-drip" d="M8.5 19 Q9 27 12 24.5 Q14 30 17 25 Q20 29 23 25 Q26 30 28 24.5 Q31 27 31.5 19 Z" />
+            <circle class="shop__cone-shine" cx="15" cy="10" r="3" />
+            <circle class="shop__cone-cherry" cx="22" cy="3.6" r="3.2" />
+          </svg></span>
+      </div>
+      <!-- previous / next arrows, centred under the pints -->
+      <div class="shop__ctrl">
+        <button class="shop__arrow" type="button" data-take-prev aria-label="Previous pint"><svg viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" />
+          </svg></button>
+        <button class="shop__arrow" type="button" data-take-next aria-label="Next pint"><svg viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path d="M9 5l7 7-7 7" />
+          </svg></button>
+      </div>
 
       <!-- the line under the pints and the button. Words inside <mark> get the melting highlight. -->
       <div class="shop__cta" data-reveal>
