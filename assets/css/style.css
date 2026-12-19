@@ -9368,3 +9368,59 @@ body.menu-open .mnav__group .mnav__link {
     transition: opacity .6s linear;
   }
 }
+/* =====================================================================
+   Take home — arrows centred under the pints + a cone on the drag line
+   (the cone follows the row as it slides; it leans the way you swipe)
+   ===================================================================== */
+.shop__bar {
+  margin-top: 14px;
+}
+
+.shop__cone {
+  position: absolute;
+  bottom: -3px;
+  left: calc(var(--pad) + (100% - var(--pad) * 2) * var(--p, .08));
+  width: 36px;
+  height: 50px;
+  transform: translateX(-50%) rotate(var(--tilt, 0deg));
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(60, 30, 20, .18));
+  will-change: left, transform;
+}
+
+.shop__cone svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.shop__cone-wafer { fill: #e0a868; }
+.shop__cone-grid { fill: none; stroke: #b5793f; stroke-width: 1.3; stroke-linecap: round; }
+.shop__cone-scoop { fill: #f4a7b9; }
+.shop__cone-drip { fill: #ec93a8; }
+.shop__cone-shine { fill: rgba(255, 255, 255, .6); }
+.shop__cone-cherry { fill: #c8323f; }
+
+.shop__ctrl {
+  justify-content: center;
+  margin-top: clamp(22px, 3.5vh, 34px);
+  position: relative;
+}
+
+@media (max-width: 860px) {
+  .shop__ctrl {
+    display: flex;
+  }
+
+  .shop__arrow {
+    width: 48px;
+    height: 48px;
+  }
+
+  .shop__cone {
+    width: 30px;
+    height: 42px;
+  }
+}
